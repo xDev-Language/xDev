@@ -1,0 +1,37 @@
+xDev GTANSI - ChangeLog
+
+How to write an entry:
+  - New entries go at the top, directly below this description.
+  - Header: ISO date and the part of the library, e.g. "2026-11-16  xDev GTANSI".
+  - Below the header: the file path, then one line per change with a mark:
+      +  added
+      -  removed
+      *  changed
+      !  fixed
+  - English, short sentences. Describe what changes for the user or in the behaviour;
+    details stay in the git history.
+
+==============================================================================
+
+2026-12-08  xDev GTANSI
+  src/gtansi.c
+    *  The driver is part of xDev and is changed here. REQUEST GTANSI is in the
+       same file, src/request.c is gone.
+
+2026-12-05  xDev GTANSI
+  src/gtansi.c
+    !  Windows: Ctrl+Break ended the program at once and left the console
+       without echo, with the colors, cursor and title of the program. Now
+       with SetCancel( .T. ) it ends the program as Alt+C, so the console is
+       restored at exit; with SetCancel( .F. ) it is ignored.
+    +  Windows: closing the console, logoff and shutdown end the program as
+       Alt+C; a program that does not end in time gets the console restored.
+    !  A second paste replaced the first one while it was still waiting;
+       now it comes after it (InkeyAddText() of the core).
+  Makefile (xDev)
+    +  gtansi is built and installed with the other user libraries.
+
+2026-12-02  xDev GTANSI
+  src/gtansi.c, src/gtansi.h, src/request.c, Makefile
+    +  The screen in the terminal the program runs in, with escape sequences,
+       without another library.

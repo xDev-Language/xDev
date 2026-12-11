@@ -1,0 +1,30 @@
+xDev GTWVT - ChangeLog
+
+How to write an entry:
+  - New entries go at the top, directly below this description.
+  - Header: ISO date and the part of the library, e.g. "2026-11-16  xDev GTWVT".
+  - Below the header: the file path, then one line per change with a mark:
+      +  added
+      -  removed
+      *  changed
+      !  fixed
+  - English, short sentences. Describe what changes for the user or in the behaviour;
+    details stay in the git history.
+
+==============================================================================
+
+2026-12-08  xDev GTWVT
+  src/gtwvt.c
+    *  The driver is part of xDev and is changed here. REQUEST GTWVT is in the
+       same file, src/request.c is gone.
+
+2026-12-07  xDev GTWVT
+  src/gtwvt.c
+    +  GtSetGlyph(): the picture of a character is drawn in place of its
+       glyph, stretched over the cell.
+
+2026-12-05  xDev GTWVT
+  src/gtwvt.c
+    !  A second paste replaced the first one while it was still waiting;
+       now it comes after it (InkeyAddText() of the core).
+

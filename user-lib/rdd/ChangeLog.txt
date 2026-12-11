@@ -1,0 +1,32 @@
+xDev 7.0.0 RDD - ChangeLog
+
+How to write an entry:
+  - New entries go at the top, directly below this description.
+  - Header: ISO date and the part of the library, e.g. "2026-11-16  xDev 7.0.0 RDD".
+  - Below the header: the file path, then one line per change with a mark:
+      +  added
+      -  removed
+      *  changed
+      !  fixed
+  - English, short sentences. Describe what changes for the user or in the behaviour;
+    details stay in the git history.
+
+==============================================================================
+
+2026-12-10  xDev 7.0.0 RDD
+  user-lib/rdd/src/dbf-collation.c
+    +  Collation of text keys from the Unicode Character Database, taken from xDev-RDD.
+  user-lib/rdd/src/dbf-order.c
+    *  Keys of type C in NTX and CDX indexes sort by the collation and not by bytes.
+    +  An index of text keys built before is built again when it is opened in a table used
+       exclusively. In a shared or read-only table opening it is error 6032.
+  user-lib/rdd/src/dbf-ntx.c
+  user-lib/rdd/src/dbf-cdx.c
+    +  Mark of the collation in the header: byte 551 of an NTX header, byte 92 of a CDX tag header.
+  user-lib/rdd/src/dbf-cdx.c
+    *  The tag directory of a CDX file still sorts by bytes.
+  user-lib/rdd/src/dbf-bulk.c
+    *  DbSort(), DbUpdate() and the other bulk operations compare text by the same collation.
+  user-lib/rdd/src/LICENSE-Unicode.txt
+    +  License of the Unicode data.
+

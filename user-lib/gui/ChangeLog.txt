@@ -1,0 +1,21 @@
+xDev GUI - ChangeLog
+
+How to write an entry:
+  - New entries go at the top, directly below this description.
+  - Header: ISO date and the part of the library, e.g. "2026-11-17  xDev GUI".
+  - Below the header: the file path, then one line per change with a mark:
+      +  added
+      -  removed
+      *  changed
+      !  fixed
+  - English, short sentences. Describe what changes for the user or in the behaviour;
+    details stay in the git history.
+
+==============================================================================
+
+2026-12-05  xDev GUI
+  user-lib/gui/Makefile
+    !  make dynamic: libxgui.dll links libxfonts.a, the font 9x18 of
+       internal-gui-xfont.c (undefined gtFont9x18Bitmaps and
+       gtFont9x18Codepoints).
+
