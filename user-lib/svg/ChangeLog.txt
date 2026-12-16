@@ -1,0 +1,41 @@
+xDev SVG - ChangeLog
+
+How to write an entry:
+  - New entries go at the top, directly below this description.
+  - Header: ISO date and the part of the library, e.g. "2026-11-17  xDev SVG".
+  - Below the header: the file path, then one line per change with a mark:
+      +  added
+      -  removed
+      *  changed
+      !  fixed
+  - English, short sentences. Describe what changes for the user or in the behaviour;
+    details stay in the git history.
+
+==============================================================================
+
+2026-12-15  xDev SVG
+  src/internal-svg.c, src/internal-svg.h, src/svg-api.c
+    *  svgClose() returns .T. when the whole file was written and .F. when not,
+       e.g. on a full disk. It returned NIL before.
+
+2026-12-15  xDev SVG
+  src/internal-svg.c, src/internal-svg.h, src/svg-api.c
+    +  The library is written in C. The functions, their parameters and the
+       results are the same: svgInit() returns nSvg, or 0 when the file cannot
+       be created, and FError() tells why.
+    *  A wrong argument or a closed nSvg gives an argument error at run time.
+    *  Colors and path data are escaped for XML, as text was before.
+    *  Polygon points are written as "x y" instead of "x,y".
+    *  A full svgArc() is written as a circle instead of a path of two halves.
+    *  The pen color is at most 31 bytes long.
+    +  svgSetBackground( nSvg, cColor ) fills the whole image.
+    +  svgFilledTriangle( nSvg, nX1, nY1, nX2, nY2, nX3, nY3, cColor ).
+    +  svgHexagon( nSvg, nCx, nCy, nR, [nType], [cColor] ) and
+       svgFilledHexagon( nSvg, nCx, nCy, nR, cColor, [nType] ) draw a regular
+       hexagon with a corner or a flat side at the top.
+    +  svgText() takes nLetterSpacing as its tenth argument.
+  include/xdev/svg.ch
+    +  SVG_HEXAGON_POINTY and SVG_HEXAGON_FLAT.
+  src/svg.prg
+    -  Removed, the C files replace it.
+
