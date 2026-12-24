@@ -1,0 +1,16 @@
+# xDev
+*.a
+*.dll
+*.exe
+*.o
+*.out
+*.svg
+*.pdf
+bin
+lib
+obj
+obj-shared
+release
+tmp
+
+releases.sh

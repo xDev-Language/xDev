@@ -1,0 +1,46 @@
+xDev WebGUI - ChangeLog
+
+How to write an entry:
+  - New entries go at the top, directly below this description.
+  - Header: ISO date and the part of the library, e.g. "2026-11-17  xDev WebGUI".
+  - Below the header: the file path, then one line per change with a mark:
+      +  added
+      -  removed
+      *  changed
+      !  fixed
+  - English, short sentences. Describe what changes for the user or in the behaviour.
+    Details stay in the git history.
+
+==============================================================================
+
+2026-12-15  xDev WebGUI
+  src/internal-webgui.c
+    !  The program did not end when its first window was closed while Run() of a
+       second window was running.
+    !  wgBrowse:Refresh() could read freed memory when the block of a column
+       added a column, changed the rows or closed the window.
+    !  The internal __WgEvent() without a value ended the program.
+
+2026-12-15  xDev WebGUI
+  src/internal-webgui.c
+    !  A window with controls showed the address of the built-in page as its
+       title. It keeps the title given to New(). The title of a page still
+       comes from the HTML file of Open().
+    !  Open() with an HTML file without a title put the name of the file into
+       the title of the window. The window keeps the title given to New().
+
+2026-12-15  xDev WebGUI
+  src/webgui-api.c, src/internal-webgui.c, src/internal-webgui.h
+    +  The first version of the library, for Windows with WebView2.
+    +  wgWindow: a window with a page. Open() shows an HTML file, Send() and
+       onMessage exchange JSON with it.
+    +  Controls: wgLabel, wgButton, wgEdit, wgCheckBox, wgComboBox.
+    +  wgGet: a field with a picture, VALID and WHEN.
+    +  wgBrowse: a table of an array with columns and a current row.
+    +  wgMenu: a menu bar with items, shortcuts and separators.
+    +  Layout without pixels: wgColumn, wgRow, wgSplit and :grow.
+    +  wgSidebar: a strip of pictures with pages on wgPanel.
+  web/webgui.js, web/webgui.css
+    +  The page that draws the controls, built into the library.
+  README.md
+    -  The note that the classes and their arguments may still change.

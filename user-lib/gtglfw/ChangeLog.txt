@@ -1,0 +1,38 @@
+xDev GTGLFW - ChangeLog
+
+How to write an entry:
+  - New entries go at the top, directly below this description.
+  - Header: ISO date and the part of the library, e.g. "2026-11-16  xDev GTGLFW".
+  - Below the header: the file path, then one line per change with a mark:
+      +  added
+      -  removed
+      *  changed
+      !  fixed
+  - English, short sentences. Describe what changes for the user or in the behaviour;
+    details stay in the git history.
+
+==============================================================================
+
+2026-12-08  xDev GTGLFW
+  src/gtglfw.c
+    *  The driver is part of xDev and is changed here. REQUEST GTGLFW is in the
+       same file, src/request.c is gone.
+    *  The window title is "xDev" until the program sets its own.
+
+2026-12-07  xDev GTGLFW
+  src/gtglfw.c
+    +  GtSetGlyph(): the picture of a character is drawn in place of its
+       glyph, stretched over the cell.
+    *  Alert() draws its text box by default, as with the other drivers;
+       GtSetAlertMsgBox( .T. ) gives the message box of the system.
+
+2026-12-05  xDev GTGLFW
+  src/gtglfw.c
+    !  A second paste replaced the first one while it was still waiting;
+       now it comes after it (InkeyAddText() of the core).
+    *  macOS: OpenGL from its framework (OpenGL/gl.h); a window has no icon.
+
+2026-12-02  xDev GTGLFW
+  src/rtl
+    !  ArraySetC() and ArraySetL() of the driver are x_arraySetC() and
+       x_arraySetL(): the driver builds with them.
